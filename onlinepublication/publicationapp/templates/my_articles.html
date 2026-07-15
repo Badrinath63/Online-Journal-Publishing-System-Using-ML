@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- Banner (UNCHANGED) -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES -->
+<style>
+  .article-card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+    overflow: hidden;
+    transition: 0.3s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .article-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .article-card .card-body {
+    padding: 18px;
+    flex-grow: 1;
+  }
+
+  .article-card h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+
+  .article-info {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .article-info strong {
+    color: #1a1a1a;
+  }
+
+  .article-info span {
+    color: #555;
+  }
+
+  .btn-edit, .btn-delete, .btn-certificate {
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.2s;
+  }
+
+  .btn-edit { background: #3498db; color: white; }
+  .btn-edit:hover { background: #2980b9; }
+
+  .btn-delete { background: #e74c3c; color: white; }
+  .btn-delete:hover { background: #c0392b; }
+
+  .btn-certificate {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    font-weight: 600;
+  }
+
+  .card-footer-bar {
+    padding: 12px 18px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .comments-section {
+    padding: 15px 18px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+  }
+
+  .comments-section h6 {
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+  }
+
+  .toggle-section-btn {
+    margin-left: auto;
+    font-size: 12px;
+    color: #3498db;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .collapsible-content { display: none; }
+  .collapsible-content.open { display: block; }
+
+  .comment-item {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 8px;
+    border: 1px solid #eee;
+  }
+
+  .comment-author { font-weight: 600; font-size: 12px; }
+
+  .comment-time {
+    float: right;
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .comment-text {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  .no-comments-msg {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+  }
+</style>
+
+<!-- CONTENT -->
+<section class="py-5">
+  <div class="container">
+
+    <!-- CENTERED HEADER -->
+    <div class="text-center mb-5">
+      <h2 style="font-weight:700;">My Articles</h2>
+
+      <a href="{% url 'add_article' %}"
+         class="genric-btn success mt-3"
+         style="border-radius:25px; font-size:14px;">
+        ✍️ Write New Article
+      </a>
+    </div>
+
+    {% if articles %}
+    <div class="row">
+
+      {% for a in articles %}
+      <div class="col-md-4 mb-4 d-flex">
+        <div class="article-card card w-100">
+
+          {% if a.image %}
+          <img src="{{ a.image.url }}">
+          {% else %}
+          <div style="height:180px; background:#eee; display:flex; align-items:center; justify-content:center;">
+            No Image
+          </div>
+          {% endif %}
+
+          <!-- BODY -->
+          <div class="card-body">
+            <h5>{{ a.title }}</h5>
+
+            <p class="article-info"><strong>Author:</strong> <span>{{ a.customer_email }}</span></p>
+            <p class="article-info"><strong>Description:</strong> <span>{{ a.description|truncatechars:100 }}</span></p>
+            <p class="article-info"><strong>Keywords:</strong> <span>{{ a.keywords }}</span></p>
+            <p class="article-info"><strong>Posted:</strong> <span>{{ a.created_at|date:"d M Y, h:i A" }}</span></p>
+
+            <p class="article-info">
+              <strong>Status:</strong>
+              {% if a.status == "Accepted" %}
+                <span style="color:#27ae60;">✔ Accepted</span>
+              {% elif a.status == "Rejected" %}
+                <span style="color:#e74c3c;">✘ Rejected</span>
+              {% else %}
+                <span style="color:#f39c12;">⏳ Pending</span>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- FOOTER -->
+          <div class="card-footer-bar mt-auto">
+            <a href="{% url 'edit_article' a.id %}" class="btn-edit">Edit</a>
+
+            <a href="{% url 'delete_article' a.id %}" class="btn-delete"
+               onclick="return confirm('Delete this article?')">Delete</a>
+
+            {% if a.status == "Accepted" %}
+              {% if a.certificate_generated %}
+                <a href="{% url 'download_certificate' a.id %}" class="btn-certificate">
+                  Certificate
+                </a>
+              {% else %}
+                <span style="font-size:12px; color:#f39c12;">⏳ Certificate Pending</span>
+              {% endif %}
+            {% endif %}
+
+            <span style="margin-left:auto; font-size:12px; color:#888;">
+              💬 {{ a.comments.count }}
+            </span>
+          </div>
+
+          <!-- COMMENTS -->
+          <div class="comments-section">
+            <h6>
+              Comments
+              {% if a.comments.count > 0 %}
+              <button class="toggle-section-btn"
+                      onclick="toggleSection('c{{a.id}}', this)">Show</button>
+              {% endif %}
+            </h6>
+
+            <div id="c{{a.id}}" class="collapsible-content">
+              {% for c in a.comments.all %}
+              <div class="comment-item">
+                <span class="comment-author">{{ c.customer_email }}</span>
+                <span class="comment-time">{{ c.created_at|date:"d M Y" }}</span>
+                <div class="comment-text">{{ c.comment_text }}</div>
+              </div>
+              {% empty %}
+              <p class="no-comments-msg">No comments</p>
+              {% endfor %}
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="text-center mt-5">
+      <h5 style="color:gray;">No articles yet</h5>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<script>
+function toggleSection(id, btn){
+  let el = document.getElementById(id);
+  el.classList.toggle('open');
+  btn.textContent = el.classList.contains('open') ? 'Hide' : 'Show';
+}
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

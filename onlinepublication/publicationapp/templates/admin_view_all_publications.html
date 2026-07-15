@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'admin_header.html' %}
+
+<section class="hero-wrap hero-wrap-2"
+         style="background-image: url({% static 'images/research1.jpg' %});">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pub-card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .pub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  }
+  .pub-card-header {
+    background: linear-gradient(135deg, #2c3e50, #3d5166);
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .pub-card-header h5 {
+    color: white;
+    font-size: 15px;
+    margin: 0;
+    font-weight: bold;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .stat-badge.likes {
+    background: #fff0f0;
+    color: #e74c3c;
+    border: 1px solid #f5c6c6;
+  }
+  .stat-badge.comments {
+    background: #f0f7ff;
+    color: #3498db;
+    border: 1px solid #b8d9f8;
+  }
+  .likes-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .likes-section h6 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .like-email-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff0f0;
+    color: #c0392b;
+    border: 1px solid #f5c6c6;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    margin: 2px;
+  }
+  .no-likes-msg {
+    color: #bbb;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .comments-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .comments-section h6 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .comment-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border: 1px solid #f0f0f0;
+    font-size: 12px;
+  }
+  .comment-item .comment-author {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 11px;
+  }
+  .comment-item .comment-time {
+    color: #aaa;
+    font-size: 10px;
+    float: right;
+  }
+  .comment-item .comment-text {
+    color: #444;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .no-comments-msg {
+    color: #bbb;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .toggle-section-btn {
+    background: none;
+    border: none;
+    font-size: 11px;
+    color: #3498db;
+    cursor: pointer;
+    padding: 0;
+    margin-left: auto;
+    text-decoration: underline;
+  }
+  .collapsible-content { display: none; }
+  .collapsible-content.open { display: block; }
+  .card-footer-actions {
+    background: #f8f9fa;
+    border-top: 1px solid #f0f0f0;
+    padding: 14px 16px;
+  }
+</style>
+<div class="text-center w-100">
+  <h1 class="mb-3 bread">View All Publications</h1>
+</div>
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+
+      {% for p in publications %}
+      <div class="col-md-4 mb-4">
+        <div class="pub-card card h-100 d-flex flex-column">
+
+          <!-- Card Header -->
+          <div class="pub-card-header">
+            <h5>{{ p.paper_title }}</h5>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body" style="padding:18px;">
+            <p style="margin-bottom:8px; font-size:13px;">
+              <strong style="color:#1a1a1a;">Author:</strong>
+              <span style="color:#555;">{{ p.customer_email }}</span>
+            </p>
+            <p style="margin-bottom:8px; font-size:13px;">
+              <strong style="color:#1a1a1a;">Abstract:</strong>
+              <span style="color:#555;">{{ p.abstract|truncatechars:120 }}</span>
+            </p>
+            <p style="margin-bottom:8px; font-size:13px;">
+              <strong style="color:#1a1a1a;">Keywords:</strong>
+              <span style="color:#555;">{{ p.keywords }}</span>
+            </p>
+            <p style="margin-bottom:8px; font-size:13px;">
+              <strong style="color:#1a1a1a;">Research Area:</strong>
+              <span style="color:#555;">{{ p.research_area.title }}</span>
+            </p>
+
+            <!-- Plagiarism -->
+            <p style="margin-bottom:8px; font-size:13px;">
+              <strong style="color:#1a1a1a;">Plagiarism:</strong>
+              {% if "Not Plagiarized" in p.plagiarism_status %}
+                <span style="color:green; font-weight:bold;">{{ p.plagiarism_status }}</span>
+              {% elif "Plagiarized" in p.plagiarism_status %}
+                <span style="color:red; font-weight:bold;">{{ p.plagiarism_status }}</span>
+              {% else %}
+                <span style="color:orange; font-weight:bold;">{{ p.plagiarism_status }}</span>
+              {% endif %}
+            </p>
+
+            <!-- Status -->
+            <p style="margin-bottom:0; font-size:13px;">
+              <strong style="color:#1a1a1a;">Status:</strong>
+              {% if p.status == "Accepted" %}
+                <span style="color:green; font-weight:bold;">✔ Accepted</span>
+              {% elif p.status == "Rejected" %}
+                <span style="color:red; font-weight:bold;">✘ Rejected</span>
+                <br><small style="color:red;">Reason: {{ p.reject_reason }}</small>
+              {% elif p.status == "Under Review" %}
+                <span style="color:blue; font-weight:bold;">⏳ Under Review</span>
+              {% else %}
+                <span style="color:orange; font-weight:bold;">🕐 {{ p.status }}</span>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Stats Bar -->
+          <div class="stats-bar">
+            <span class="stat-badge likes">❤️ {{ p.likes.count }} Like{{ p.likes.count|pluralize }}</span>
+            <span class="stat-badge comments">💬 {{ p.comments.count }} Comment{{ p.comments.count|pluralize }}</span>
+          </div>
+
+          <!-- Likes Section -->
+          <div class="likes-section">
+            <h6>
+              ❤️ People who liked this
+              {% if p.likes.count > 0 %}
+              <button class="toggle-section-btn"
+                      onclick="toggleSection('likes-{{ p.id }}', this)">Show</button>
+              {% endif %}
+            </h6>
+            {% if p.likes.all %}
+            <div class="collapsible-content" id="likes-{{ p.id }}">
+              {% for like in p.likes.all %}
+              <span class="like-email-tag">❤️ {{ like.customer_email }}</span>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-likes-msg">No likes yet.</p>
+            {% endif %}
+          </div>
+
+          <!-- Comments Section -->
+          <div class="comments-section">
+            <h6>
+              💬 Comments
+              {% if p.comments.count > 0 %}
+              <button class="toggle-section-btn"
+                      onclick="toggleSection('comments-{{ p.id }}', this)">Show</button>
+              {% endif %}
+            </h6>
+            {% if p.comments.all %}
+            <div class="collapsible-content" id="comments-{{ p.id }}">
+              {% for c in p.comments.all %}
+              <div class="comment-item">
+                <span class="comment-author">✉️ {{ c.customer_email }}</span>
+                <span class="comment-time">{{ c.created_at|date:"d M Y, h:i A" }}</span>
+                <div class="comment-text">{{ c.comment_text }}</div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-comments-msg">No comments yet.</p>
+            {% endif %}
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="card-footer-actions mt-auto">
+
+            <!-- View + Plagiarism -->
+            <div class="d-flex flex-wrap justify-content-center mb-2" style="gap:6px;">
+              <a href="{{ p.paper_file.url }}" target="_blank"
+                 class="genric-btn info" style="font-size:12px; margin:0;">
+                📄 View Paper
+              </a>
+              <a href="{% url 'admin_plagiarism_report' p.id %}"
+                 class="genric-btn warning" style="font-size:12px; margin:0;">
+                🔍 Plagiarism Report
+              </a>
+            </div>
+
+            <!-- Accept / Reject / Review -->
+            <div class="d-flex flex-wrap justify-content-center" style="gap:6px;">
+
+              {% if p.status == "New" %}
+                <a href="{% url 'accept_publication' p.id %}"
+                   style="background:#28a745; color:white; padding:6px 14px;
+                          border-radius:5px; font-size:13px; font-weight:bold;
+                          text-decoration:none;">✔ Accept</a>
+                <a href="{% url 'reject_publication' p.id %}"
+                   style="background:#dc3545; color:white; padding:6px 14px;
+                          border-radius:5px; font-size:13px; font-weight:bold;
+                          text-decoration:none;">✘ Reject</a>
+                <a href="{% url 'review_publication' p.id %}"
+                   style="background:#007bff; color:white; padding:6px 14px;
+                          border-radius:5px; font-size:13px; font-weight:bold;
+                          text-decoration:none;">🔍 Under Review</a>
+
+              {% elif p.status == "Accepted" %}
+                <button style="background:#28a745; color:white; padding:6px 14px;
+                               border-radius:5px; font-size:13px; font-weight:bold;
+                               border:none; cursor:not-allowed;" disabled>
+                  ✔ Accepted
+                </button>
+
+              {% elif p.status == "Rejected" %}
+                <button style="background:#dc3545; color:white; padding:6px 14px;
+                               border-radius:5px; font-size:13px; font-weight:bold;
+                               border:none; cursor:not-allowed;" disabled>
+                  ✘ Rejected
+                </button>
+
+              {% elif p.status == "Under Review" %}
+                <a href="{% url 'accept_publication' p.id %}"
+                   style="background:#28a745; color:white; padding:6px 14px;
+                          border-radius:5px; font-size:13px; font-weight:bold;
+                          text-decoration:none;">✔ Accept</a>
+                <a href="{% url 'reject_publication' p.id %}"
+                   style="background:#dc3545; color:white; padding:6px 14px;
+                          border-radius:5px; font-size:13px; font-weight:bold;
+                          text-decoration:none;">✘ Reject</a>
+                <button style="background:#007bff; color:white; padding:6px 14px;
+                               border-radius:5px; font-size:13px; font-weight:bold;
+                               border:none; cursor:not-allowed;" disabled>
+                  ⏳ Under Review
+                </button>
+              {% endif %}
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <i class="fa fa-folder-open" style="font-size:60px; color:#ccc;"></i>
+        <h5 style="color:gray; margin-top:15px;">No Publications Found</h5>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleSection(id, btn) {
+    const el = document.getElementById(id);
+    if (el.classList.contains('open')) {
+      el.classList.remove('open');
+      btn.textContent = 'Show';
+    } else {
+      el.classList.add('open');
+      btn.textContent = 'Hide';
+    }
+  }
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- ===== Banner (UNCHANGED) ===== -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Page Title BELOW Banner ===== -->
+<div class="text-center mt-5 mb-4">
+  <h2 style="font-weight:700;">Add Article</h2>
+</div>
+
+<style>
+  .form-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .form-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 35px 40px;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .form-card h4 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .form-control:focus {
+    border-color: #3d5166;
+    box-shadow: none;
+  }
+
+  .email-field {
+    background: #f8f9fa;
+    color: #888;
+    cursor: not-allowed;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #2c3e50, #3d5166);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .btn-submit:hover {
+    opacity: 0.9;
+  }
+
+  .image-preview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: none;
+  }
+</style>
+
+<section class="py-5">
+  <div class="container form-wrapper">
+
+    <div class="form-card">
+      <h4>✍️ Write New Article</h4>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Author Email</label>
+          <input type="text" class="form-control email-field"
+                 value="{{ email }}" readonly>
+        </div>
+
+        <!-- Title -->
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" class="form-control"
+                 placeholder="Enter article title" required>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" class="form-control" rows="5"
+                    placeholder="Write your article content..." required></textarea>
+        </div>
+
+        <!-- Keywords -->
+        <div class="form-group">
+          <label>Keywords</label>
+          <input type="text" name="keywords" class="form-control"
+                 placeholder="e.g. AI, ML, Research" required>
+        </div>
+
+        <!-- Image -->
+        <div class="form-group">
+          <label>Image</label>
+          <input type="file" name="image" class="form-control"
+                 accept="image/*" onchange="previewImage(this)" required>
+          <img id="preview" class="image-preview">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit">
+           Add Article
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function previewImage(input) {
+    const preview = document.getElementById('preview');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

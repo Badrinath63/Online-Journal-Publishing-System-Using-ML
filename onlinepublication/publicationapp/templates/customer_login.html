@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Banner (UNCHANGED) -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Heading -->
+<div class="text-center mt-4">
+  <h1 class="mb-4 bread">Customer Login</h1>
+</div>
+
+<!-- Login Section -->
+<section class="mb-5">
+  <div class="container">
+    <div class="row justify-content-center">
+
+      <div class="col-lg-5 col-md-7 col-sm-12">
+
+        <div class="card shadow-lg p-4 login-card">
+
+          {% if msg %}
+          <div class="alert alert-info text-center">
+              {{ msg }}
+          </div>
+          {% endif %}
+
+          <form method="post" action="{% url 'customer_login' %}">
+            {% csrf_token %}
+
+            <!-- Email -->
+            <div class="mb-4">
+              <label for="email" class="form-label fw-bold">Email</label>
+              <input type="email"
+                     id="email"
+                     name="email"
+                     placeholder="Enter Your Email"
+                     required
+                     class="form-control input-field">
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+              <label for="password" class="form-label fw-bold">Password</label>
+              <input type="password"
+                     id="password"
+                     name="password"
+                     placeholder="Enter Password"
+                     required
+                     class="form-control input-field">
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-grid gap-3 mt-3">
+
+             <button type="submit" class="btn-full btn-blue">
+  Login
+</button>
+
+              <a href="{% url 'customer_registration' %}" class="genric-btn info btn-full text-center">
+                Register
+              </a>
+
+            </div>
+
+            <!-- Forgot Password -->
+            <div class="text-center mt-3">
+              <a href="{% url 'forgot_password' %}" class="forgot-link">
+                Forgotten Password?
+              </a>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Styling -->
+<style>
+.login-card {
+  border-radius: 15px;
+  padding: 30px 25px;
+}
+
+/* Input alignment */
+.input-field {
+  height: 50px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+/* Buttons */
+.btn-full {
+  font-size: 15px;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Forgot link */
+.forgot-link {
+  font-size: 14px;
+  text-decoration: none;
+  color: #007bff;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile spacing */
+@media (max-width: 576px) {
+  .login-card {
+    padding: 25px 18px;
+  }
+}
+.btn-blue {
+  background-color: #0d6efd;   /* 🔵 Blue */
+  color: #fff;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-blue:hover {
+  background-color: #084298;   /* Dark blue */
+}
+</style>
+
+{% include 'footer.html' %}
+</body>
+</html>

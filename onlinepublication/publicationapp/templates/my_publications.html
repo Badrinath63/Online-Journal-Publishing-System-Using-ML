@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Main Card */
+  .pub-card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .pub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  }
+
+  /* Card Header */
+  .pub-card-header {
+    background: linear-gradient(135deg, #2c3e50, #3d5166);
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .pub-card-header h5 {
+    color: white;
+    font-size: 15px;
+    margin: 0;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  /* Info Rows */
+  .info-row {
+    display: flex;
+    padding: 9px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    font-weight: 700;
+    color: #1a1a1a;
+    min-width: 110px;
+  }
+  .info-value { color: #555; }
+
+  /* Plagiarism Badge */
+  .plag-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .plag-badge.safe {
+    background: #e8f8f0;
+    color: #27ae60;
+    border: 1px solid #a9dfbf;
+  }
+  .plag-badge.danger {
+    background: #fdf0f0;
+    color: #e74c3c;
+    border: 1px solid #f5c6c6;
+  }
+  .plag-badge.pending {
+    background: #fff8e6;
+    color: #f39c12;
+    border: 1px solid #fce5a0;
+  }
+
+  /* Status Badge */
+  .status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .status-badge.accepted {
+    background: #e8f8f0;
+    color: #27ae60;
+    border: 1px solid #a9dfbf;
+  }
+  .status-badge.rejected {
+    background: #fdf0f0;
+    color: #e74c3c;
+    border: 1px solid #f5c6c6;
+  }
+  .status-badge.review {
+    background: #e8f0ff;
+    color: #2980b9;
+    border: 1px solid #aed6f1;
+  }
+  .status-badge.new {
+    background: #fff8e6;
+    color: #f39c12;
+    border: 1px solid #fce5a0;
+  }
+
+  /* Stats Bar */
+  .stats-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .stat-badge.likes {
+    background: #fff0f0;
+    color: #e74c3c;
+    border: 1px solid #f5c6c6;
+  }
+  .stat-badge.comments {
+    background: #f0f7ff;
+    color: #3498db;
+    border: 1px solid #b8d9f8;
+  }
+
+  /* Likes / Comments Sections */
+  .likes-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .likes-section h6,
+  .comments-section h6 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .like-email-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff0f0;
+    color: #c0392b;
+    border: 1px solid #f5c6c6;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    margin: 2px;
+  }
+  .no-likes-msg, .no-comments-msg {
+    color: #bbb;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .comments-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .comment-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border: 1px solid #f0f0f0;
+    font-size: 12px;
+  }
+  .comment-item .comment-author {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 11px;
+  }
+  .comment-item .comment-time {
+    color: #aaa;
+    font-size: 10px;
+    float: right;
+  }
+  .comment-item .comment-text {
+    color: #444;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .toggle-section-btn {
+    background: none;
+    border: none;
+    font-size: 11px;
+    color: #3498db;
+    cursor: pointer;
+    padding: 0;
+    margin-left: auto;
+    text-decoration: underline;
+  }
+  .collapsible-content { display: none; }
+  .collapsible-content.open { display: block; }
+
+  /* Footer */
+  .card-footer-actions {
+    background: #f8f9fa;
+    border-top: 1px solid #f0f0f0;
+    padding: 12px 16px;
+  }
+  .btn-plag {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .btn-plag:hover { opacity: 0.9; color: white; }
+  .btn-view {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .btn-view:hover { opacity: 0.9; color: white; }
+</style>
+<div class="text-center mb-5">
+  <h2 style="font-weight:700;">My Publications</h2>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <h4 class="text-center mb-5">My Submitted Research Papers</h4>
+
+    {% if publications %}
+    <div class="row">
+      {% for p in publications %}
+      <div class="col-md-4 mb-4">
+        <div class="pub-card card h-100 d-flex flex-column">
+
+          <!-- Card Header -->
+          <div class="pub-card-header">
+            <h5>{{ p.paper_title }}</h5>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body" style="padding:18px;">
+
+            <div class="info-row">
+              <span class="info-label">Research Area</span>
+              <span class="info-value">{{ p.research_area.title }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Keywords</span>
+              <span class="info-value">{{ p.keywords }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Abstract</span>
+              <span class="info-value">{{ p.abstract|truncatechars:100 }}</span>
+            </div>
+
+            <!-- Plagiarism -->
+            <div class="info-row">
+              <span class="info-label">Plagiarism</span>
+              <span class="info-value">
+                {% if "Not Plagiarized" in p.plagiarism_status %}
+                  <span class="plag-badge safe">✅ {{ p.plagiarism_status }}</span>
+                {% elif "Plagiarized" in p.plagiarism_status %}
+                  <span class="plag-badge danger">⚠️ {{ p.plagiarism_status }}</span>
+                {% elif "Error" in p.plagiarism_status %}
+                  <span class="plag-badge pending">⚠ Error</span>
+                {% else %}
+                  <span class="plag-badge pending">⏳ {{ p.plagiarism_status }}</span>
+                {% endif %}
+              </span>
+            </div>
+
+            <!-- Status -->
+            <div class="info-row">
+              <span class="info-label">Status</span>
+              <span class="info-value">
+                {% if p.status == "Accepted" %}
+                  <span class="status-badge accepted">✔ Accepted</span>
+                {% elif p.status == "Rejected" %}
+                  <span class="status-badge rejected">✘ Rejected</span>
+                  {% if p.reject_reason %}
+                  <br><small style="color:red; font-size:11px;">
+                    Reason: {{ p.reject_reason }}
+                  </small>
+                  {% endif %}
+                {% elif p.status == "Under Review" %}
+                  <span class="status-badge review">⏳ Under Review</span>
+                {% else %}
+                  <span class="status-badge new">🕐 New</span>
+                {% endif %}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Stats Bar -->
+          <div class="stats-bar">
+            <span class="stat-badge likes">❤️ {{ p.likes.count }} Like{{ p.likes.count|pluralize }}</span>
+            <span class="stat-badge comments">💬 {{ p.comments.count }} Comment{{ p.comments.count|pluralize }}</span>
+          </div>
+
+          <!-- Likes Section -->
+          <div class="likes-section">
+            <h6>
+              ❤️ People who liked this
+              {% if p.likes.count > 0 %}
+              <button class="toggle-section-btn"
+                      onclick="toggleSection('likes-{{ p.id }}', this)">Show</button>
+              {% endif %}
+            </h6>
+            {% if p.likes.all %}
+            <div class="collapsible-content" id="likes-{{ p.id }}">
+              {% for like in p.likes.all %}
+              <span class="like-email-tag">❤️ {{ like.customer_email }}</span>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-likes-msg">No likes yet.</p>
+            {% endif %}
+          </div>
+
+          <!-- Comments Section -->
+          <div class="comments-section">
+            <h6>
+              💬 Comments
+              {% if p.comments.count > 0 %}
+              <button class="toggle-section-btn"
+                      onclick="toggleSection('comments-{{ p.id }}', this)">Show</button>
+              {% endif %}
+            </h6>
+            {% if p.comments.all %}
+            <div class="collapsible-content" id="comments-{{ p.id }}">
+              {% for c in p.comments.all %}
+              <div class="comment-item">
+                <span class="comment-author">✉️ {{ c.customer_email }}</span>
+                <span class="comment-time">{{ c.created_at|date:"d M Y, h:i A" }}</span>
+                <div class="comment-text">{{ c.comment_text }}</div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-comments-msg">No comments yet.</p>
+            {% endif %}
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="card-footer-actions mt-auto">
+            <div class="d-flex flex-wrap justify-content-center" style="gap:8px;">
+
+              {% if p.status == "Accepted" %}
+              <a href="{{ p.paper_file.url }}" target="_blank" class="btn-view">
+                📄Download Paper
+              </a>
+              {% endif %}
+
+              <a href="{% url 'check_publication_plagiarism' p.id %}"
+                 class="btn-plag">
+                🔍 Plagiarism Report
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="text-center mt-5">
+      <i class="fa fa-folder-open" style="font-size:60px; color:#ccc;"></i>
+      <h5 style="color:gray; margin-top:15px;">You have no publications yet.</h5>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<script>
+  function toggleSection(id, btn) {
+    const el = document.getElementById(id);
+    if (el.classList.contains('open')) {
+      el.classList.remove('open');
+      btn.textContent = 'Show';
+    } else {
+      el.classList.add('open');
+      btn.textContent = 'Hide';
+    }
+  }
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <title>Online Journal Publication System</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      padding: 8px 15px;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #f1c40f !important;
+    }
+
+    .dropdown-menu {
+      background-color: #1a1a1a;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .dropdown-item {
+      color: white;
+      font-size: 14px;
+    }
+
+    .dropdown-item:hover {
+      background-color: #333;
+      color: #f1c40f;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#000; padding:15px 0;">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand" href="{% url 'customer_home' %}" style="font-size:22px; font-weight:bold;">
+      📚 Online Journal Publication System
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="ftco-nav">
+      <ul class="navbar-nav ml-auto align-items-center">
+
+        <li class="nav-item">
+          <a href="{% url 'customer_home' %}" class="nav-link">Home</a>
+        </li>
+
+        <!-- Publications -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="publicationsDropdown" data-toggle="dropdown">
+            Publications
+          </a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="{% url 'add_publication' %}">Add Publication</a>
+            <a class="dropdown-item" href="{% url 'my_publications' %}">My Publications</a>
+            <a class="dropdown-item" href="{% url 'view_all_publications' %}">View All Publications</a>
+          </div>
+        </li>
+
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="articlesDropdown" data-toggle="dropdown">
+            Articles
+          </a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="{% url 'add_article' %}">Add Article</a>
+            <a class="dropdown-item" href="{% url 'my_articles' %}">My Article</a>
+            <a class="dropdown-item" href="{% url 'all_articles' %}">All Articles</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'generate_content' %}" class="nav-link">Generate Content</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="{% url 'customer_view_notification' %}" class="nav-link">Notifications</a>
+        </li>
+
+        <!-- Account -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" data-toggle="dropdown">
+            Account
+          </a>
+          <div class="dropdown-menu dropdown-menu-right">
+            <a class="dropdown-item" href="{% url 'customer_profile' %}">My Profile</a>
+            <a class="dropdown-item" href="{% url 'customer_change_password' %}">Change Password</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item text-danger" href="{% url 'customer_logout' %}">Logout</a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- CONTENT -->
+
+
+<!-- JS (REQUIRED FOR DROPDOWN) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

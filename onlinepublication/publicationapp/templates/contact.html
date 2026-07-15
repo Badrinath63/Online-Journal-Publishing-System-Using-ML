@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Banner -->
+<section class="hero-wrap hero-wrap-2"
+         style="background-image: url({% static 'images/research1.jpg' %});"
+         data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Heading -->
+<div class="text-center mt-4">
+  <h1 class="mb-4 bread">Contact Us</h1>
+</div>
+
+<!-- Contact Section -->
+<section class="mb-5">
+  <div class="container">
+
+    <div class="row justify-content-center">
+
+      <!-- Center Column -->
+      <div class="col-lg-7 col-md-9 col-sm-12">
+
+        <!-- Card -->
+        <div class="contact-card">
+
+          <h2 class="contact-title text-center mb-4">
+            Get in Touch
+          </h2>
+
+          <form action="{% url 'contact' %}" method="POST">
+            {% csrf_token %}
+
+            {% if msg %}
+            <div class="alert alert-success text-center">
+              {{ msg }}
+            </div>
+            {% endif %}
+
+            <div class="row">
+
+              <!-- Name -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Your Name</label>
+                <input class="form-control input-field"
+                       name="name"
+                       placeholder="Enter Name"
+                       type="text"
+                       required>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Email Address</label>
+                <input class="form-control input-field"
+                       name="email"
+                       placeholder="Enter Email"
+                       type="email"
+                       required>
+              </div>
+
+              <!-- Subject -->
+              <div class="col-12 mb-3">
+                <label class="form-label fw-bold">Subject</label>
+                <input class="form-control input-field"
+                       name="subject"
+                       placeholder="Enter Subject"
+                       type="text"
+                       required>
+              </div>
+
+              <!-- Message -->
+              <div class="col-12 mb-3">
+                <label class="form-label fw-bold">Message</label>
+                <textarea class="form-control input-field"
+                          name="message"
+                          rows="5"
+                          placeholder="Enter Message"
+                          required></textarea>
+              </div>
+
+            </div>
+
+            <!-- Blue Button -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn-submit">
+                Send Message
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+        <!-- End Card -->
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% include 'footer.html' %}
+
+<!-- Styles -->
+<style>
+
+.contact-card {
+  background: #fff;
+  padding: 35px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Input fields */
+.input-field {
+  border-radius: 8px;
+  height: 48px;
+  font-size: 15px;
+}
+
+textarea.input-field {
+  height: auto;
+}
+
+/* 🔵 Blue Button */
+.btn-submit {
+  padding: 10px 30px;
+  border-radius: 25px;
+  font-size: 15px;
+  background-color: #0d6efd;
+  color: #fff;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #084298;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  .contact-card {
+    padding: 25px 18px;
+  }
+}
+
+</style>
+
+</body>
+</html>

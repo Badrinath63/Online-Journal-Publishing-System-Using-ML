@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- Banner (UNCHANGED) -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/bg_3.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Heading -->
+<div class="text-center mt-4">
+  <h1 class="mb-4 bread">My Profile</h1>
+</div>
+
+<!-- Profile Section -->
+<section class="container mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8 col-sm-12">
+
+      <div class="card profile-card shadow-sm">
+
+        <!-- Profile Image -->
+        <div class="text-center pt-4">
+          {% if x.image %}
+            <img src="{{ x.image.url }}" class="rounded-circle profile-img">
+          {% else %}
+            <img src="{% static 'img/default_user.png' %}" class="rounded-circle profile-img">
+          {% endif %}
+        </div>
+
+        <!-- Profile Info -->
+        <div class="card-body px-4 pt-3">
+
+          <div class="info-row">
+            <div class="label-col">Full Name</div>
+            <div class="value-col">{{ x.fullname }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="label-col">Email</div>
+            <div class="value-col">{{ x.email }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="label-col">Mobile</div>
+            <div class="value-col">{{ x.mobile }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="label-col">Address</div>
+            <div class="value-col">{{ x.address }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="label-col">City</div>
+            <div class="value-col">{{ x.city }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="label-col">Pincode</div>
+            <div class="value-col">{{ x.pincode }}</div>
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+
+ <div class="card-footer text-center bg-white pb-4">
+
+  <a href="{% url 'updateprofile' %}"
+     class="btn-custom btn-update mr-2">
+    Update Profile
+  </a>
+
+  <a href="{% url 'del_con' id=x.id %}"
+     class="btn-custom btn-delete"
+     onclick="return confirm('Do you want to delete your profile?')">
+    Delete Profile
+  </a>
+
+</div>
+
+</div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Styling -->
+<style>
+.profile-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.profile-img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border: 4px solid #eee;
+}
+
+/* Info Alignment */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #f2f2f2;
+  padding-bottom: 6px;
+  font-size: 15px;
+}
+
+.label-col {
+  width: 35%;
+  font-weight: 600;
+  color: #333;
+}
+
+.value-col {
+  width: 65%;
+  color: #555;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* Mobile Fix */
+@media (max-width: 576px) {
+  .info-row {
+    flex-direction: column;
+  }
+  .value-col {
+    text-align: left;
+    margin-top: 2px;
+  }
+}
+
+/* Update button (Blue) */
+.btn-update {
+  background-color: #007bff !important;
+  color: white !important;
+  border: none;
+}
+
+/* Delete button (Red) */
+.btn-delete {
+  background-color: #dc3545 !important;
+  color: white !important;
+  border: none;
+}
+/* Common button style */
+.btn-custom {
+  display: inline-block;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Update button (Blue) */
+.btn-update {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-update:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Delete button (Red) */
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #a71d2a;
+  transform: translateY(-2px);
+}
+
+</style>
+
+{% include 'footer.html' %}
+</body>
+</html>

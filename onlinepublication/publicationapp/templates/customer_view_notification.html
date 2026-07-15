@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- Banner (UNCHANGED) -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Styles -->
+<style>
+  .notification-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .notification-title {
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 5px;
+  }
+
+  .notification-text {
+    font-size: 15px;
+    color: #000;
+    margin-bottom: 10px;
+  }
+
+  .notification-desc-box {
+    max-height: 100px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .notification-date {
+    font-size: 13px;
+    color: #555;
+    margin-top: 12px;
+  }
+</style>
+
+<section class="py-5">
+  <div class="container">
+
+    <!-- Heading -->
+    <h3 class="text-center mb-5" style="font-weight:700;">
+      View Notifications
+    </h3>
+
+    <!-- Cards Row -->
+    <div class="row">
+
+      {% if cusn %}
+        {% for x in cusn %}
+        <div class="col-lg-4 col-md-6 mb-4 d-flex">
+          <div class="notification-card w-100">
+
+            <!-- Title -->
+            <p class="notification-title">Title:</p>
+            <p class="notification-text">{{ x.title }}</p>
+
+            <!-- Description -->
+            <p class="notification-title">Description:</p>
+            <div class="notification-desc-box">
+              {{ x.description }}
+            </div>
+
+            <!-- Date -->
+            <p class="notification-date">
+              📅 {{ x.date_time }}
+            </p>
+
+          </div>
+        </div>
+        {% endfor %}
+
+      {% else %}
+        <div class="col-12 text-center">
+          <p>No notifications found.</p>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

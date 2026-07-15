@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- Banner (UNCHANGED) -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES -->
+<style>
+  .page-title {
+    text-align: center;
+    font-weight: 700;
+    margin: 30px 0 10px;
+    color: #2c3e50;
+  }
+
+  .generator-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 35px 40px;
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .generator-card h4 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #2c3e50;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+    color: #1a1a1a;
+  }
+
+  .form-control {
+    width: 100%;
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    padding: 10px 14px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .form-control:focus {
+    border-color: #3d5166;
+  }
+
+  .btn-generate {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #2c3e50, #3d5166);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-generate:hover {
+    opacity: 0.9;
+  }
+
+  .loading-spinner {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+  }
+
+  .divider {
+    margin: 25px 0;
+    border-top: 1px solid #eee;
+  }
+
+  .result-box {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .result-box h6 {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #2c3e50;
+  }
+
+  .result-content {
+    font-size: 14px;
+    line-height: 1.7;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    white-space: pre-wrap;
+  }
+
+  .copy-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #27ae60;
+    color: white;
+    cursor: pointer;
+  }
+
+  .copy-btn.copied {
+    background: #2c3e50;
+  }
+</style>
+
+<!-- CONTENT -->
+<section class="py-5">
+  <div class="container">
+
+    <!-- CENTER TITLE -->
+    <h3 class="page-title">✨ Content Generator</h3>
+
+    <div class="generator-card">
+
+      <h4>AI Content Generator</h4>
+      <p class="subtitle">
+        Enter a title and keywords — AI will generate content for you.
+      </p>
+
+      <form method="POST" id="generateForm">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label>Article Title</label>
+          <input type="text" name="title" class="form-control"
+                 value="{{ title }}"
+                 placeholder="Enter article title" required>
+        </div>
+
+        <div class="form-group">
+          <label>Keywords</label>
+          <input type="text" name="keywords" class="form-control"
+                 value="{{ keywords }}"
+                 placeholder="AI, ML, Future..." required>
+        </div>
+
+        <button type="submit" class="btn-generate" id="generateBtn">
+           Generate Content
+        </button>
+      </form>
+
+      <div class="loading-spinner" id="loadingSpinner">
+        ⏳ Generating content...
+      </div>
+
+      {% if generated_text %}
+      <hr class="divider">
+
+      <div class="result-box">
+        <h6>Generated Content</h6>
+
+        <div class="result-content" id="generatedContent">
+          {{ generated_text }}
+        </div>
+
+        <button class="copy-btn" id="copyBtn" onclick="copyContent()">
+          Copy Content
+        </button>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById('generateForm').addEventListener('submit', function() {
+  document.getElementById('generateBtn').disabled = true;
+  document.getElementById('generateBtn').textContent = 'Generating...';
+  document.getElementById('loadingSpinner').style.display = 'block';
+});
+
+function copyContent() {
+  const text = document.getElementById('generatedContent').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+
+    setTimeout(() => {
+      btn.textContent = 'Copy Content';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

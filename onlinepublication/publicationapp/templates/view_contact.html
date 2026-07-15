@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'admin_header.html' %}
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/bg_3.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section><br><br>
+
+<h3 class="text-center mb-5" style="font-weight: 700;">
+            View Contacts
+        </h3>
+<section class="py-5">
+  <div class="container">
+
+    <div class="row">
+
+      {% if cont %}
+        {% for x in cont %}
+
+        <!-- CARD -->
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4 d-flex">
+          <div class="card shadow-sm w-100 d-flex flex-column"
+               style="border-radius: 14px; padding: 20px; height: 100%;">
+
+            <!-- Name -->
+            <h5 class="mb-2" style="font-weight:600; color:#2c3e50;">
+              {{ x.name }}
+            </h5>
+
+            <!-- Email -->
+            <p class="mb-2" style="font-size:14px;">
+              <strong>Email:</strong><br>
+              <span style="color:#555;">{{ x.email }}</span>
+            </p>
+
+            <!-- Subject -->
+            <p class="mb-2" style="font-size:14px;">
+              <strong>Subject:</strong><br>
+              <span style="
+                display:block;
+                max-height:45px;
+                overflow:auto;
+                color:#555;
+              ">
+                {{ x.subject }}
+              </span>
+            </p>
+
+            <!-- Message -->
+            <div style="
+              flex-grow:1;
+              margin-top:5px;
+              font-size:14px;
+            ">
+              <strong>Message:</strong>
+              <div style="
+                margin-top:5px;
+                max-height:90px;
+                overflow:auto;
+                border:1px solid #eee;
+                padding:8px;
+                border-radius:8px;
+                color:#444;
+              ">
+                {{ x.message }}
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {% endfor %}
+      {% else %}
+
+      <!-- EMPTY -->
+      <div class="col-12 text-center">
+        <h5 style="color:gray;">No Contacts Found</h5>
+      </div>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

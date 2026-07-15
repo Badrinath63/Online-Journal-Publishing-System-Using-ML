@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- ===== Banner (UNCHANGED) ===== -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+        <p class="breadcrumbs">
+          <span class="mr-2">
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Page Title (Properly aligned BELOW banner) ===== -->
+<div class="text-center mt-5 mb-4">
+  <h2 style="font-weight:700;">All Publications</h2>
+</div>
+
+<style>
+.abstract-box {
+  max-height: 80px;   /* control height */
+  overflow-y: auto;   /* vertical scroll */
+  font-size: 13px;
+  color: #444;
+  padding-right: 5px;
+}
+.keywords-box {
+  max-height: 40px;   /* smaller than abstract */
+  overflow-y: auto;
+  font-size: 13px;
+  color: #444;
+  padding-right: 5px;
+}
+  .pub-card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+    transition: 0.3s;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .pub-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .pub-card-header {
+    background: linear-gradient(135deg, #2c3e50, #3d5166);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .pub-card-header h5 {
+    color: white;
+    font-size: 15px;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .card-body p {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  /* Action bar alignment fix */
+  .action-bar {
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .like-btn, .comment-toggle-btn {
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .like-btn {
+    border: 1px solid #ddd;
+    background: white;
+  }
+
+  .like-btn.liked {
+    color: #e74c3c;
+    border-color: #e74c3c;
+    background: #fff0f0;
+  }
+
+  .comment-toggle-btn {
+    border: 1px solid #ddd;
+    background: white;
+  }
+
+  .comment-section {
+    display: none;
+    padding: 15px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+  }
+
+  .comment-section.open {
+    display: block;
+  }
+
+  .comment-item {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 6px;
+    border: 1px solid #eee;
+  }
+
+  .comment-input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .comment-input-row input {
+    flex: 1;
+    border-radius: 20px;
+    padding: 7px 12px;
+    border: 1px solid #ccc;
+  }
+
+  .comment-input-row button {
+    border-radius: 20px;
+    padding: 7px 14px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+  }
+</style>
+
+<section class="py-5">
+  <div class="container">
+
+    {% if publications %}
+    <div class="row">
+
+      {% for p in publications %}
+      <div class="col-md-4 mb-4">
+
+        <div class="pub-card h-100 d-flex flex-column">
+
+          <!-- Header -->
+          <div class="pub-card-header">
+            <h5>{{ p.paper_title }}</h5>
+          </div>
+
+          <!-- Body -->
+          <div class="card-body">
+            <p><strong>Author:</strong> {{ p.customer_email }}</p>
+            <p><strong>Research Area:</strong> {{ p.research_area.title }}</p>
+<p><strong>Keywords:</strong></p>
+<div class="keywords-box">
+  {{ p.keywords }}
+</div>            <p><strong>Abstract:</strong></p>
+            <div class="abstract-box">
+               {{ p.abstract }}
+              </div>
+            <p><strong>Status:</strong>
+              <span style="color:green; font-weight:bold;">✔ Accepted</span>
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-bar">
+
+            <!-- Like -->
+            <button class="like-btn {% if p.id in liked_ids %}liked{% endif %}"
+                    onclick="toggleLike(this, {{ p.id }})">
+              <span>{% if p.id in liked_ids %}❤️{% else %}🤍{% endif %}</span>
+              <span class="like-count">{{ p.likes.count }}</span>
+            </button>
+
+            <!-- Comment -->
+            <button class="comment-toggle-btn"
+                    onclick="toggleComments({{ p.id }})">
+              💬 {{ p.comments.count }}
+            </button>
+
+            <!-- View -->
+            <a href="{{ p.paper_file.url }}"
+               target="_blank"
+               class="genric-btn info ml-auto"
+               style="font-size:12px; padding:6px 14px; border-radius:20px;">
+              📄 View
+            </a>
+
+          </div>
+
+          <!-- Comments -->
+          <div class="comment-section" id="comments-{{ p.id }}">
+
+            {% for c in p.comments.all %}
+            <div class="comment-item">
+              <strong>{{ c.customer_email }}</strong>
+              <small style="float:right;">{{ c.created_at|date:"d M Y" }}</small>
+              <div>{{ c.comment_text }}</div>
+            </div>
+            {% empty %}
+            <p style="text-align:center; color:#aaa;">No comments yet</p>
+            {% endfor %}
+
+            {% if email %}
+            <div class="comment-input-row">
+              <input type="text" id="comment-input-{{ p.id }}" placeholder="Write comment...">
+              <button onclick="submitComment({{ p.id }})">Post</button>
+            </div>
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="text-center mt-5">
+      <i class="fa fa-folder-open" style="font-size:60px; color:#ccc;"></i>
+      <h5>No Publications Found</h5>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+<script>
+function toggleComments(id) {
+  document.getElementById('comments-' + id).classList.toggle('open');
+}
+
+// ✅ LIKE
+function toggleLike(btn, pubId) {
+  let url = `/toggle-like/${pubId}/`;
+
+  fetch(url, {
+    method: "POST",
+    headers: {
+      "X-CSRFToken": getCSRFToken()
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.liked) {
+      btn.classList.add("liked");
+      btn.querySelector("span").innerText = "❤️";
+    } else {
+      btn.classList.remove("liked");
+      btn.querySelector("span").innerText = "🤍";
+    }
+
+    btn.querySelector(".like-count").innerText = data.count;
+  });
+}
+
+// ✅ COMMENT
+function submitComment(pubId) {
+  let input = document.getElementById('comment-input-' + pubId);
+  let text = input.value.trim();
+
+  if (!text) {
+    alert("Enter comment");
+    return;
+  }
+
+  fetch(`/add-pub-comment/${pubId}/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": getCSRFToken()
+    },
+    body: JSON.stringify({ text: text })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      location.reload();
+    } else {
+      alert(data.error);
+    }
+  });
+}
+
+// ✅ CSRF
+function getCSRFToken() {
+  return document.cookie.split(';')
+    .find(c => c.trim().startsWith('csrftoken='))
+    ?.split('=')[1];
+}
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

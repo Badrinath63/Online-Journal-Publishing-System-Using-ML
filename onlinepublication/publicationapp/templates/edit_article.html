@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/bg_3.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+        <h1 class="mb-3 bread">Edit Article</h1>
+        <p class="breadcrumbs">
+          <span class="mr-2"><a href="#">Home <i class="fa fa-chevron-right"></i></a></span>
+          <span>Edit Article <i class="fa fa-chevron-right"></i></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .form-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 35px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .form-card h4 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  .form-group label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .form-control {
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+  .form-control:focus {
+    border-color: #3d5166;
+    box-shadow: none;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #2c3e50, #3d5166);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 40px;
+    font-size: 15px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 10px;
+  }
+  .btn-submit:hover { opacity: 0.9; }
+  .current-image {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .image-preview {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: none;
+  }
+</style>
+
+<section class="py-5">
+  <div class="container">
+    <div class="form-card">
+      <h4>✏️ Edit Article</h4>
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" class="form-control"
+                 value="{{ article.title }}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" class="form-control" rows="6" required>{{ article.description }}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Keywords</label>
+          <input type="text" name="keywords" class="form-control"
+                 value="{{ article.keywords }}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Current Image</label><br>
+          {% if article.image %}
+          <img src="{{ article.image.url }}" class="current-image" alt="Current">
+          {% endif %}
+          <label>Change Image (optional)</label>
+          <input type="file" name="image" class="form-control" accept="image/*"
+                 onchange="previewImage(this)">
+          <img id="preview" class="image-preview" src="#" alt="New Preview">
+        </div>
+
+        <button type="submit" class="btn-submit">💾 Save Changes</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  function previewImage(input) {
+    const preview = document.getElementById('preview');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>

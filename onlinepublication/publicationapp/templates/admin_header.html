@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <title>Online Journal Publication System</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<style>
+  /* Dropdown text default */
+.dropdown-menu .dropdown-item {
+  color: white;
+  transition: 0.2s;
+}
+
+/* 🔥 Hover effect (yellow text) */
+.dropdown-menu .dropdown-item:hover {
+  color: #f1c40f;   /* yellow */
+  background-color: transparent; /* optional clean look */
+}
+</style>
+<body>
+
+<nav style="background-color:#000000; padding:15px 0;"
+     class="navbar navbar-expand-lg navbar-dark"
+     id="ftco-navbar">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand"
+       href="{% url 'admin_home' %}"
+       style="color:white; font-weight:bold; font-size:22px;">
+      📚 Online Journal Publication System
+    </a>
+
+    <!-- Toggle button for mobile -->
+    <button class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#ftco-nav"
+            aria-controls="ftco-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="oi oi-menu"></span> Menu
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="ftco-nav">
+      <ul class="navbar-nav ml-auto">
+
+        <!-- Home -->
+        <li class="nav-item active">
+          <a href="{% url 'admin_home' %}"
+             class="nav-link"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            Home
+          </a>
+        </li>
+
+        <!-- Views Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             id="customersDropdown"
+             role="button"
+             data-toggle="dropdown"
+             aria-haspopup="true"
+             aria-expanded="false"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            Views
+          </a>
+          <div class="dropdown-menu"
+               style="background-color:#1a1a1a; border:none;"
+               aria-labelledby="customersDropdown">
+            <a class="dropdown-item"
+               href="{% url 'view_customers' %}"
+               style="color:white; font-size:14px;">
+              View Customers
+            </a>
+            <a class="dropdown-item"
+               href="{% url 'view_contact' %}"
+               style="color:white; font-size:14px;">
+              View Contacts
+            </a>
+          </div>
+        </li>
+
+        <!-- Research Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             id="researchDropdown"
+             role="button"
+             data-toggle="dropdown"
+             aria-haspopup="true"
+             aria-expanded="false"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            Research
+          </a>
+          <div class="dropdown-menu"
+               style="background-color:#1a1a1a; border:none;"
+               aria-labelledby="researchDropdown">
+            <a class="dropdown-item"
+               href="{% url 'add_research' %}"
+               style="color:white; font-size:14px;">
+              Add Research
+            </a>
+            <a class="dropdown-item"
+               href="{% url 'view_research' %}"
+               style="color:white; font-size:14px;">
+              View Research
+            </a>
+          </div>
+        </li>
+
+         <li class="nav-item active">
+          <a href="{% url 'admin_view_all_publications' %}"
+             class="nav-link"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            All Publications
+          </a>
+        </li>
+
+
+
+         <li class="nav-item active">
+          <a href="{% url 'admin_all_articles' %}"
+             class="nav-link"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            All Articles
+          </a>
+        </li>
+
+        <!-- Notifications Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             id="notificationsDropdown"
+             role="button"
+             data-toggle="dropdown"
+             aria-haspopup="true"
+             aria-expanded="false"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            Notifications
+          </a>
+          <div class="dropdown-menu"
+               style="background-color:#1a1a1a; border:none;"
+               aria-labelledby="notificationsDropdown">
+            <a class="dropdown-item"
+               href="{% url 'admin_add_notification' %}"
+               style="color:white; font-size:14px;">
+              Add Notification
+            </a>
+            <a class="dropdown-item"
+               href="{% url 'admin_view_notification' %}"
+               style="color:white; font-size:14px;">
+              View Notifications
+            </a>
+          </div>
+        </li>
+
+        <!-- Account Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             id="accountDropdown"
+             role="button"
+             data-toggle="dropdown"
+             aria-haspopup="true"
+             aria-expanded="false"
+             style="color:white; font-weight:500; padding:8px 15px; font-size:15px;">
+            Account
+          </a>
+          <div class="dropdown-menu dropdown-menu-right"
+               style="background-color:#1a1a1a; border:none;"
+               aria-labelledby="accountDropdown">
+            <a class="dropdown-item"
+               href="{% url 'admin_change_password' %}"
+               style="color:white; font-size:14px;">
+              Change Password
+            </a>
+            <div class="dropdown-divider" style="border-color:#444;"></div>
+            <a class="dropdown-item"
+               href="{% url 'admin_logout' %}"
+               style="color:#e74c3c; font-size:14px;">
+              Logout
+            </a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Your page content goes here -->
+
+</body>
+</html>

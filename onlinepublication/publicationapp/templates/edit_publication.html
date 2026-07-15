@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+{% load static %}
+{% include 'customer_header.html' %}
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/bg_3.jpg' %});">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 text-center mb-5">
+        <h1 class="mb-3 bread">Edit Publication</h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+<div class="container d-flex justify-content-center">
+
+<div class="card shadow-lg p-5" style="width:600px; border-radius:15px;">
+
+<h4 class="text-center mb-4">Update Research Paper</h4>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="form-group">
+<label>Paper Title</label>
+<input type="text" name="paper_title" class="form-control" value="{{publication.paper_title}}" required>
+</div>
+
+<div class="form-group">
+<label>Abstract</label>
+<textarea name="abstract" class="form-control" rows="4" required>{{publication.abstract}}</textarea>
+</div>
+
+<div class="form-group">
+<label>Research Area</label>
+<input type="text" class="form-control" value="{{publication.research_area.title}}" disabled>
+</div>
+
+<div class="form-group">
+<label>Upload New Paper File</label>
+<input type="file" name="paper_file" class="form-control">
+</div>
+
+<div class="text-center mt-4">
+
+<button type="submit" class="genric-btn primary">
+Update Publication
+</button>
+
+<a href="{% url 'my_publications' %}" class="genric-btn default">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+</section>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

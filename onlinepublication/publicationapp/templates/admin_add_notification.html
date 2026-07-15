@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'admin_header.html' %}
+
+    <section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-center">
+          <div class="col-md-9 ftco-animate mb-5 text-center">
+          </div>
+        </div>
+      </div>
+    </section><br><br>
+<h3 class="text-center mb-5" style="font-weight: 700;">
+            Add Notifications
+        </h3>
+
+<section class="py-5">
+    <div class="container d-flex justify-content-center">
+
+        <div class="card shadow-lg p-5" style="width: 650px; border-radius: 15px;">
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if msg %}
+                <p class="text-center text-success mb-3">{{ msg }}</p>
+                {% endif %}
+
+                <!-- Title -->
+                <div class="form-group mb-4">
+                    <label style="font-weight: 600; margin-bottom: 8px;">
+                        Notification Title
+                    </label>
+                    <input type="text"
+                           name="title"
+                           class="form-control"
+                           placeholder="Enter Title"
+                           style="height: 50px; font-size: 16px;"
+                           required>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group mb-4">
+                    <label style="font-weight: 600; margin-bottom: 8px;">
+                        Description
+                    </label>
+                    <textarea name="description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter Description"
+                              style="font-size: 16px;"
+                              required></textarea>
+                </div>
+
+                <!-- Button -->
+              <div class="text-center mt-3">
+  <button type="submit"
+          class="genric-btn btn-blue">
+    Add Notification
+  </button>
+</div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<style>
+.btn-blue {
+  background: #007bff;
+  color: white;
+  border: none;
+}
+
+.btn-blue:hover {
+  background: #0056b3;
+  color: white;
+}
+</style>
+{% include 'footer.html' %}
+
+</body>
+</html>

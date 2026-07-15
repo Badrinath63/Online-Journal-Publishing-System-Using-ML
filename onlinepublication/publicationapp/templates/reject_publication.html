@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+{% load static %}
+{% include 'admin_header.html' %}
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/bg_3.jpg' %});">
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="row no-gutters slider-text align-items-end justify-content-center">
+
+<div class="col-md-9 text-center mb-5">
+
+<h1 class="mb-3 bread">Reject Publication</h1>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="py-5">
+
+<div class="container d-flex justify-content-center">
+
+<div class="card shadow-lg p-5" style="width:600px;border-radius:15px;">
+
+
+<h4 class="text-center mb-4">Reject Research Paper</h4>
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+<div class="form-group">
+
+<label>Paper Title</label>
+
+<input type="text" class="form-control" value="{{publication.paper_title}}" disabled>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Reason for Rejection</label>
+
+<textarea name="reason" class="form-control" rows="5" required></textarea>
+
+</div>
+
+
+<div class="text-center mt-4">
+
+<button type="submit" class="genric-btn danger">
+
+Submit Rejection
+
+</button>
+
+
+<a href="{% url 'view_all_publications' %}" class="genric-btn default">
+
+Cancel
+
+</a>
+
+</div>
+
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+{% include 'footer.html' %}
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <title>Online Journal Publication System</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<nav style="background-color:#000000; padding:15px 0;"
+     class="navbar navbar-expand-lg navbar-dark"
+     id="ftco-navbar">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand"
+       href="{% url 'index' %}"
+       style="color:white; font-weight:bold; font-size:22px;">
+      📚Online Journal Publication System
+    </a>
+
+    <!-- Toggle button for mobile -->
+    <button class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#ftco-nav"
+            aria-controls="ftco-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="oi oi-menu"></span> Menu
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="ftco-nav">
+      <ul class="navbar-nav ml-auto">
+
+        <!-- Home -->
+        <li class="nav-item active">
+          <a href="{% url 'index' %}"
+             class="nav-link"
+             style="color:white; font-weight:500;
+                    padding:8px 15px; font-size:15px;">
+            Home
+          </a>
+        </li>
+
+        <!-- About -->
+        <li class="nav-item">
+          <a href="{% url 'about' %}"
+             class="nav-link"
+             style="color:white; font-weight:500;
+                    padding:8px 15px; font-size:15px;">
+            About
+          </a>
+        </li>
+
+        <!-- Contact -->
+        <li class="nav-item">
+          <a href="{% url 'contact' %}"
+             class="nav-link"
+             style="color:white; font-weight:500;
+                    padding:8px 15px; font-size:15px;">
+            Contact
+          </a>
+        </li>
+
+        <!-- Customer Login -->
+        <li class="nav-item">
+          <a href="{% url 'customer_login' %}"
+             class="nav-link"
+             style="color:white; font-weight:500;
+                    padding:8px 15px; font-size:15px;">
+            Customer
+          </a>
+        </li>
+
+        <!-- Admin Login -->
+        <li class="nav-item">
+          <a href="{% url 'admin_login' %}"
+			 class="nav-link"
+            style="color:white; font-weight:500;
+                    padding:8px 15px; font-size:15px;">
+            Admin
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

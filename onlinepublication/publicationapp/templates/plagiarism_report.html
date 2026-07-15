@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<section class="hero-wrap hero-wrap-2"
+         style="background-image: url({% static 'images/bg_3.jpg' %});"
+         data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="text-center mt-4">
+  <h1 class="mb-3 bread">Plagiarism Report</h1>
+  <p class="breadcrumbs"></p>
+</div>
+<section class="py-5">
+  <div class="container d-flex justify-content-center">
+    <div class="card shadow-lg p-5"
+         style="width:800px; border-radius:15px; border:none;">
+
+      <!-- Report Header -->
+      <div class="text-center mb-4">
+        <h4 style="color:#2c3e50; font-weight:bold;">Plagiarism Report</h4>
+        <p style="color:gray; font-size:14px;">
+          Detailed analysis of your submitted research paper
+        </p>
+      </div>
+
+      <hr>
+
+      <!-- Paper Details -->
+      <div class="mb-4">
+        <h5 style="color:#2c3e50; font-weight:bold; margin-bottom:15px;">
+          Paper Details
+        </h5>
+        <table class="table table-bordered">
+          <tr>
+            <td width="200"><strong>Paper Title</strong></td>
+            <td>{{ publication.paper_title }}</td>
+          </tr>
+          <tr>
+            <td><strong>Research Area</strong></td>
+            <td>{{ publication.research_area.title }}</td>
+          </tr>
+          <tr>
+            <td><strong>Keywords</strong></td>
+            <td>{{ publication.keywords }}</td>
+          </tr>
+          <tr>
+            <td><strong>Abstract</strong></td>
+            <td>{{ publication.abstract }}</td>
+          </tr>
+          <tr>
+            <td><strong>Uploaded File</strong></td>
+            <td>
+              <a href="{{ publication.paper_file.url }}"
+                 target="_blank"
+                 class="genric-btn info"
+                 style="font-size:13px;">
+                View File
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Submission Status</strong></td>
+            <td>
+              {% if publication.status == "Accepted" %}
+                <span style="color:green; font-weight:bold;">✔ Accepted</span>
+              {% elif publication.status == "Rejected" %}
+                <span style="color:red; font-weight:bold;">✘ Rejected</span>
+                <br><small style="color:red;">Reason: {{ publication.reject_reason }}</small>
+              {% elif publication.status == "Under Review" %}
+                <span style="color:blue; font-weight:bold;">⏳ Under Review</span>
+              {% else %}
+                <span style="color:orange; font-weight:bold;">🕐 {{ publication.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <hr>
+
+      <!-- Plagiarism Result -->
+      <div class="mb-4">
+        <h5 style="color:#2c3e50; font-weight:bold; margin-bottom:15px;">
+          Plagiarism Analysis Result
+        </h5>
+
+        <div class="text-center p-4" style="border-radius:10px;
+             background: {% if 'Not Plagiarized' in publication.plagiarism_status %}#d4edda{% elif 'Checking' in publication.plagiarism_status %}#fff3cd{% else %}#f8d7da{% endif %};">
+
+          {% if "Not Plagiarized" in publication.plagiarism_status %}
+            <i class="fa fa-check-circle" style="font-size:60px; color:#27ae60;"></i>
+            <h4 style="color:#27ae60; font-weight:bold; margin-top:12px;">
+              ✅ Not Plagiarized
+            </h4>
+            <div style="
+              display:inline-block;
+              margin-top:10px;
+              background:#ffffff;
+              border: 2px solid #27ae60;
+              border-radius:50px;
+              padding:8px 28px;
+              font-size:22px;
+              font-weight:800;
+              color:#27ae60;
+            ">
+              {{ publication.plagiarism_percentage }}% Unique
+            </div>
+            <div style="margin-top:12px;">
+              <span style="
+                background:#27ae60;
+                color:white;
+                border-radius:30px;
+                padding:6px 22px;
+                font-weight:700;
+                font-size:13px;
+                letter-spacing:1px;
+              ">
+                ✔ UNIQUE CONTENT
+              </span>
+            </div>
+            <p style="color:#27ae60; margin-top:10px; font-size:13px;">
+              This document is original and contains no plagiarized content.
+            </p>
+
+          {% elif "Plagiarized" in publication.plagiarism_status %}
+            <i class="fa fa-times-circle" style="font-size:50px; color:red;"></i>
+            <h4 style="color:red; font-weight:bold; margin-top:10px;">
+              {{ publication.plagiarism_status }}
+            </h4>
+            <p style="color:red; margin:0;">
+              Plagiarized content detected in this document.
+            </p>
+
+          {% else %}
+            <i class="fa fa-clock-o" style="font-size:50px; color:orange;"></i>
+            <h4 style="color:orange; font-weight:bold; margin-top:10px;">
+              {{ publication.plagiarism_status }}
+            </h4>
+            <p style="color:orange; margin:0;">
+              Plagiarism check is pending or not yet run.
+            </p>
+          {% endif %}
+
+        </div>
+      </div>
+
+      <!-- Sources Section -->
+      {% if "Plagiarized" in publication.plagiarism_status and "Not" not in publication.plagiarism_status %}
+        {% if sources %}
+        <hr>
+        <div class="mb-4">
+          <h5 style="color:#2c3e50; font-weight:bold; margin-bottom:15px;">
+            Matched Sources
+          </h5>
+          <p style="color:gray; font-size:13px;">
+            The following websites contain content similar to your document:
+          </p>
+          <div style="overflow-y:auto; max-height:300px; padding-right:5px;">
+            {% for source in sources %}
+            <div class="d-flex align-items-start mb-3 p-3"
+                 style="background:#fff5f5; border-radius:8px;
+                        border-left:4px solid red;">
+              <span style="color:red; font-weight:bold;
+                           margin-right:10px; font-size:16px;">
+                {{ forloop.counter }}.
+              </span>
+              <div>
+                <a href="{{ source }}" target="_blank"
+                   style="color:red; word-break:break-all;
+                          font-size:13px; font-weight:bold;">
+                  {{ source }}
+                </a>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      {% endif %}
+
+      <hr>
+
+      <!-- Check Button + Back -->
+      <div class="text-center mt-3" style="display:flex; gap:10px; justify-content:center;">
+        <form method="POST">
+          {% csrf_token %}
+          <button type="submit"
+        class="genric-btn"
+        id="checkBtn"
+        style="background:#007bff; color:white; border:none;"
+        onclick="this.textContent='⏳ Checking...'; this.disabled=true; this.form.submit();">
+  🔍 {% if "Checking" in publication.plagiarism_status %}Run Check{% else %}Re-Check Plagiarism{% endif %}
+</button>
+        </form>
+        <a href="{% url 'my_publications' %}" class="genric-btn info">
+          ← Back to My Publications
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

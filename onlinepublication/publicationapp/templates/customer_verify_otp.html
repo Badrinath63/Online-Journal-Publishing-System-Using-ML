@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'header.html' %}
+
+    <section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/bg_3.jpg' %});" data-stellar-background-ratio="0.5">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-center">
+          <div class="col-md-9 ftco-animate mb-5 text-center">
+            <h1 class="mb-3 bread">Customer Verify Otp</h1>
+            <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="fa fa-chevron-right"></i></a></span> <span>Contact us <i class="fa fa-chevron-right"></i></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="contact-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5">
+
+                <div class="card shadow p-4 border-0 rounded">
+
+                    <h4 class="text-center mb-4">Enter OTP</h4>
+
+                    {% if msg %}
+                    <div class="alert alert-info text-center">
+                        {{ msg }}
+                    </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Better OTP Input -->
+                        <div class="form-group mb-4">
+                            <input class="form-control text-center"
+                                   name="otp"
+                                   type="text"
+                                   maxlength="6"
+                                   style="height:55px; font-size:20px; letter-spacing:8px; border-radius:8px;"
+                                   placeholder="------"
+                                   required>
+                        </div>
+
+                        <!-- Normal Buttons -->
+                       <div class="text-center">
+
+    <button class="genric-btn info"
+            style="font-size:16px; border-radius:8px; padding:10px 25px;"
+            type="submit"
+            name="action"
+            value="verify">
+        Verify OTP
+    </button>
+
+    <button class="genric-btn info-border"
+            style="font-size:16px; border-radius:8px; padding:10px 25px; margin-left:10px;"
+            type="submit"
+            name="action"
+            value="resend">
+        Resend OTP
+    </button>
+
+</div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

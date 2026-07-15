@@ -1,0 +1,524 @@
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- Hero Section -->
+<div class="hero-wrap"
+     style="background-image: url({% static 'images/research.jpg' %});
+            background-size: cover;
+            background-position: center bottom;
+            min-height: 450px;
+            max-height: 480px;
+            height: 480px;
+            padding-top: 60px;"
+     data-stellar-background-ratio="0.5">
+  <div class="overlay" style="opacity:0.6;"></div>
+  <div class="overlay-2"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-center">
+      <div class="col-md-7 ftco-animate d-flex align-items-end">
+        <div class="text w-100">
+          <h1 class="mb-4">Publish, Discover &amp; Share Research Papers</h1>
+          <p class="mb-4">
+            A platform for researchers, scholars and academics to publish
+            their work, get it reviewed, and share knowledge with the world.
+          </p>
+          <p>
+            <a href="{% url 'add_publication' %}"
+               class="btn btn-primary py-3 px-4 mr-2">
+              📄 Submit Your Paper
+            </a>
+            <a href="{% url 'view_all_publications' %}"
+               class="btn btn-outline-light py-3 px-4">
+              🔍 Browse Publications
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mouse">
+    <a href="#" class="mouse-icon">
+      <div class="mouse-wheel">
+        <span class="fa fa-chevron-down"></span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Stats Section -->
+<section class="ftco-section bg-light py-4">
+  <div class="container">
+    <div class="row text-center">
+
+      <div class="col-md-3 mb-3">
+        <div style="background:white; border-radius:12px;
+                    padding:25px; box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+          <i class="fa fa-file-text"
+             style="font-size:35px; color:#2c3e50; margin-bottom:10px; display:block;"></i>
+          <h3 style="color:#2c3e50; font-weight:bold; margin:0;">
+            {{ total_publications|default:"100+" }}
+          </h3>
+          <p style="color:gray; margin:0; font-size:14px;">Research Papers</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <div style="background:white; border-radius:12px;
+                    padding:25px; box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+          <i class="fa fa-users"
+             style="font-size:35px; color:#2c3e50; margin-bottom:10px; display:block;"></i>
+          <h3 style="color:#2c3e50; font-weight:bold; margin:0;">
+            {{ total_authors|default:"50+" }}
+          </h3>
+          <p style="color:gray; margin:0; font-size:14px;">Researchers</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <div style="background:white; border-radius:12px;
+                    padding:25px; box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+          <i class="fa fa-flask"
+             style="font-size:35px; color:#2c3e50; margin-bottom:10px; display:block;"></i>
+          <h3 style="color:#2c3e50; font-weight:bold; margin:0;">
+            {{ total_areas|default:"20+" }}
+          </h3>
+          <p style="color:gray; margin:0; font-size:14px;">Research Areas</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <div style="background:white; border-radius:12px;
+                    padding:25px; box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+          <i class="fa fa-check-circle"
+             style="font-size:35px; color:#2c3e50; margin-bottom:10px; display:block;"></i>
+          <h3 style="color:#2c3e50; font-weight:bold; margin:0;">
+            {{ total_accepted|default:"80+" }}
+          </h3>
+          <p style="color:gray; margin:0; font-size:14px;">Accepted Papers</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="ftco-section ftco-fullwidth goto-here">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12 heading-section text-center ftco-animate mb-5">
+        <span class="subheading">About Our Platform</span>
+        <h2 class="mb-2">A Dedicated Platform for Academic Research</h2>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid px-0">
+    <div class="row d-sm-flex text-wrapper align-items-stretch">
+      <div class="one-half mb-md-0 mb-4 img d-flex align-self-stretch"
+           style="background-image: url({% static 'images/about.jpg' %});"></div>
+      <div class="one-half half-text d-flex justify-content-end align-items-center">
+        <div class="text-inner pt-md-5 pl-md-5">
+          <div class="row d-flex">
+
+            <div class="col-md-12 d-flex align-self-stretch ftco-animate">
+              <div class="media block-6 services-wrap d-flex">
+                <div class="icon d-flex justify-content-center align-items-center">
+                  <span class="flaticon-research"></span>
+                </div>
+                <div class="media-body pl-4">
+                  <h3>Publish Your Research</h3>
+                  <p>Submit your research papers easily and get them reviewed by our expert team of academic reviewers.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 d-flex align-self-stretch ftco-animate">
+              <div class="media block-6 services-wrap d-flex">
+                <div class="icon d-flex justify-content-center align-items-center">
+                  <span class="flaticon-checklist"></span>
+                </div>
+                <div class="media-body pl-4">
+                  <h3>Plagiarism Detection</h3>
+                  <p>Every submitted paper is automatically checked for plagiarism to ensure originality and academic integrity.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 d-flex align-self-stretch ftco-animate">
+              <div class="media block-6 services-wrap d-flex">
+                <div class="icon d-flex justify-content-center align-items-center">
+                  <span class="flaticon-team"></span>
+                </div>
+                <div class="media-body pl-4">
+                  <h3>Expert Review Process</h3>
+                  <p>All submissions go through a thorough review process by qualified academics before being accepted.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 d-flex align-self-stretch ftco-animate">
+              <div class="media block-6 services-wrap d-flex">
+                <div class="icon d-flex justify-content-center align-items-center">
+                  <span class="flaticon-fast"></span>
+                </div>
+                <div class="media-body pl-4">
+                  <h3>Quick Publication Process</h3>
+                  <p>Get your paper reviewed and published quickly with our streamlined submission and approval process.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Areas Section -->
+<section class="ftco-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12 heading-section text-center ftco-animate mb-5">
+        <span class="subheading">Explore Topics</span>
+        <h2 class="mb-2">Popular Research Areas</h2>
+      </div>
+    </div>
+    <div class="row d-flex">
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-research"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Artificial Intelligence</h3>
+            <p>Research on machine learning, deep learning, neural networks and intelligent systems.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-document"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Data Science</h3>
+            <p>Research on data analysis, big data, data mining and statistical modeling techniques.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-checklist"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Cybersecurity</h3>
+            <p>Research on network security, cryptography, ethical hacking and digital forensics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-loan"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Biotechnology</h3>
+            <p>Research on genetic engineering, bioinformatics, medical sciences and life sciences.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-routine"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Environmental Science</h3>
+            <p>Research on climate change, sustainability, renewable energy and ecology.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-process"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Robotics</h3>
+            <p>Research on autonomous systems, robot design, control systems and automation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-language"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Natural Language Processing</h3>
+            <p>Research on text analysis, language models, speech recognition and translation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services d-block text-center">
+          <div class="icon d-flex justify-content-center align-items-center">
+            <span class="flaticon-project"></span>
+          </div>
+          <div class="media-body py-md-4">
+            <h3>Cloud Computing</h3>
+            <p>Research on distributed systems, cloud architecture, serverless computing and DevOps.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="ftco-section ftco-no-pb bg-light">
+  <div class="container">
+    <div class="row justify-content-center pb-5 mb-3">
+      <div class="col-md-7 heading-section text-center ftco-animate">
+        <span class="subheading">Process</span>
+        <h2>How To Publish Your Paper</h2>
+      </div>
+    </div>
+    <div class="row no-gutters">
+
+      <div class="col-md-4 d-flex align-items-stretch ftco-animate">
+        <div class="services-2">
+          <span class="number">01</span>
+          <h2>Submit <br>Your Paper</h2>
+          <div class="text">
+            <p>Register on our platform and submit your research paper in DOCX format along with title, abstract and keywords.</p>
+            <span class="icon flaticon-document"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-stretch ftco-animate">
+        <div class="services-2 active">
+          <span class="number">02</span>
+          <h2>Plagiarism <br>Check</h2>
+          <div class="text">
+            <p>Your paper is automatically checked for plagiarism against millions of online sources to ensure originality.</p>
+            <span class="icon flaticon-checklist"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-stretch ftco-animate">
+        <div class="services-2">
+          <span class="number">03</span>
+          <h2>Get <br>Published</h2>
+          <div class="text">
+            <p>After successful review and approval by our admin team your paper gets published and visible to all researchers.</p>
+            <span class="icon flaticon-fast"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Featured Journals Section -->
+<section class="ftco-section">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-7 heading-section text-center ftco-animate">
+        <span class="subheading">Journals</span>
+        <h2>Featured Research Journals</h2>
+      </div>
+    </div>
+    <div class="row d-flex">
+
+      <div class="col-md-3 d-flex ftco-animate">
+        <div class="blog-entry justify-content-end">
+          <div class="text">
+            <a href="#" class="block-20 img"
+               style="background-image: url({% static 'images/image_1.jpg' %});">
+            </a>
+            <div class="meta mb-1">
+              <div><a href="#">IEEE Transactions</a></div>
+              <div><a href="#">Technology</a></div>
+            </div>
+            <h3 class="heading">
+              <a href="#">IEEE Transactions on Neural Networks and Learning Systems</a>
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 d-flex ftco-animate">
+        <div class="blog-entry justify-content-end">
+          <div class="text">
+            <a href="#" class="block-20 img"
+               style="background-image: url({% static 'images/image_2.jpg' %});">
+            </a>
+            <div class="meta mb-1">
+              <div><a href="#">Elsevier</a></div>
+              <div><a href="#">Science</a></div>
+            </div>
+            <h3 class="heading">
+              <a href="#">Journal of Biomedical Informatics — Elsevier</a>
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 d-flex ftco-animate">
+        <div class="blog-entry justify-content-end">
+          <div class="text">
+            <a href="#" class="block-20 img"
+               style="background-image: url({% static 'images/image_3.jpg' %});">
+            </a>
+            <div class="meta mb-1">
+              <div><a href="#">Springer</a></div>
+              <div><a href="#">Computing</a></div>
+            </div>
+            <h3 class="heading">
+              <a href="#">Nature Machine Intelligence — Springer</a>
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 d-flex ftco-animate">
+        <div class="blog-entry justify-content-end">
+          <div class="text">
+            <a href="#" class="block-20 img"
+               style="background-image: url({% static 'images/image_4.jpg' %});">
+            </a>
+            <div class="meta mb-1">
+              <div><a href="#">ACM</a></div>
+              <div><a href="#">Computing</a></div>
+            </div>
+            <h3 class="heading">
+              <a href="#">ACM Computing Surveys — Association for Computing</a>
+            </h3>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="ftco-appointment ftco-section ftco-no-pt ftco-no-pb img"
+         style="background-image: url({% static 'images/bg_2.jpg' %});">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row d-md-flex justify-content-end">
+      <div class="col-md-12 col-lg-6 half p-3 py-5 pl-lg-5 ftco-animate">
+        <h2 class="mb-4">Ready to Publish Your Research?</h2>
+        <p style="color:white; margin-bottom:20px;">
+          Join thousands of researchers who have published their work on our platform. Submit your paper today and get it reviewed by experts.
+        </p>
+        <div style="display:flex; gap:15px; flex-wrap:wrap;">
+          <a href="#"
+             class="btn btn-primary py-3 px-4">
+            📄 Submit Paper Now
+          </a>
+          <a href="{% url 'view_all_publications' %}"
+             class="btn btn-outline-light py-3 px-4">
+            🔍 Browse All Papers
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="ftco-section testimony-section">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+        <span class="subheading">Testimonials</span>
+        <h2 class="mb-3">What Researchers Say</h2>
+      </div>
+    </div>
+    <div class="row ftco-animate">
+      <div class="col-md-12">
+        <div class="carousel-testimony owl-carousel ftco-owl">
+
+          <div class="item">
+            <div class="testimony-wrap py-4">
+              <div class="icon d-flex align-items-center justify-content-center">
+                <span class="fa fa-quote-left"></span>
+              </div>
+              <div class="text">
+                <p class="mb-4">This platform made it incredibly easy to publish my research paper. The plagiarism check feature gave me confidence that my work was truly original.</p>
+                <div class="d-flex align-items-center">
+                  <div class="user-img"
+                       style="background-image: url({% static 'images/person_1.jpg' %})"></div>
+                  <div class="pl-3">
+                    <p class="name">Dr. Sarah Johnson</p>
+                    <span class="position">Research Scholar, MIT</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="testimony-wrap py-4">
+              <div class="icon d-flex align-items-center justify-content-center">
+                <span class="fa fa-quote-left"></span>
+              </div>
+              <div class="text">
+                <p class="mb-4">The review process was fast and transparent. I could track my paper status at every stage. Highly recommended for all researchers.</p>
+                <div class="d-flex align-items-center">
+                  <div class="user-img"
+                       style="background-image: url({% static 'images/person_2.jpg' %})"></div>
+                  <div class="pl-3">
+                    <p class="name">Prof. Michael Chen</p>
+                    <span class="position">Professor, Stanford University</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="testimony-wrap py-4">
+              <div class="icon d-flex align-items-center justify-content-center">
+                <span class="fa fa-quote-left"></span>
+              </div>
+              <div class="text">
+                <p class="mb-4">An excellent platform for young researchers like me. The interface is clean and the submission process is very straightforward.</p>
+                <div class="d-flex align-items-center">
+                  <div class="user-img"
+                       style="background-image: url({% static 'images/person_3.jpg' %})"></div>
+                  <div class="pl-3">
+                    <p class="name">Ananya Sharma</p>
+                    <span class="position">PhD Student, IIT Delhi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}

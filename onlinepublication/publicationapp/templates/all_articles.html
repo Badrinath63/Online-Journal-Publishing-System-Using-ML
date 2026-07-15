@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'customer_header.html' %}
+
+<!-- Banner -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/research1.jpg' %});" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end justify-content-center">
+      <div class="col-md-9 ftco-animate mb-5 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #2c3e50;
+  }
+
+  .article-card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+    overflow: hidden;
+    transition: 0.25s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+  }
+
+  .article-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .article-card .card-body {
+    padding: 18px;
+    flex-grow: 1;
+  }
+
+  .article-card h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  /* ✅ Label Black Color */
+  .label-text {
+    color: #000;
+    font-weight: 600;
+  }
+
+  /* ✅ Scrollable Description */
+  .desc-box {
+    max-height: 80px;
+    overflow-y: auto;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    text-align: justify;
+    padding-right: 5px;
+    margin-bottom: 10px;
+  }
+
+  .meta {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .action-bar {
+    padding: 10px 16px;
+    border-top: 1px solid #f0f0f0;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+  }
+
+  .comment-toggle-btn {
+    border: 1.5px solid #ddd;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    background: white;
+    cursor: pointer;
+  }
+
+  .comment-section {
+    display: none;
+    border-top: 1px solid #f0f0f0;
+    padding: 14px 16px;
+    background: #fafafa;
+  }
+
+  .comment-section.open {
+    display: block;
+  }
+
+  .comment-item {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+  }
+
+  .comment-author {
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .comment-time {
+    float: right;
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .comment-text {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  .comment-input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .comment-input-row input {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .comment-input-row button {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+
+  .no-comments-msg {
+    text-align: center;
+    color: #bbb;
+    font-size: 13px;
+  }
+</style>
+
+<section class="py-5">
+  <div class="container">
+
+    <h3 class="page-title">All Articles</h3>
+
+    {% if articles %}
+    <div class="row justify-content-center">
+
+      {% for a in articles %}
+      <div class="col-md-4 mb-4 d-flex">
+
+        <div class="article-card card w-100">
+
+          {% if a.image %}
+          <img src="{{ a.image.url }}" alt="{{ a.title }}">
+          {% else %}
+          <div style="height:180px; background:#eee; display:flex; align-items:center; justify-content:center; color:#aaa;">
+            No Image
+          </div>
+          {% endif %}
+
+          <div class="card-body">
+            <h5>{{ a.title }}</h5>
+
+            <p class="label-text">Description:</p>
+            <div class="desc-box">
+              {{ a.description }}
+            </div>
+
+            <p class="meta"><span class="label-text">Author:</span> {{ a.customer_email }}</p>
+            <p class="meta"><span class="label-text">Keywords:</span> {{ a.keywords }}</p>
+            <p class="meta"><span class="label-text">Date:</span> {{ a.created_at|date:"d M Y, h:i A" }}</p>
+          </div>
+
+          <div class="action-bar">
+            <button class="comment-toggle-btn" onclick="toggleComments({{ a.id }})">
+              {{ a.comments.count }} Comment{{ a.comments.count|pluralize }}
+            </button>
+          </div>
+
+          <div class="comment-section" id="comments-{{ a.id }}">
+            <div id="comments-list-{{ a.id }}">
+              {% for c in a.comments.all %}
+              <div class="comment-item">
+                <span class="comment-author">{{ c.customer_email }}</span>
+                <span class="comment-time">{{ c.created_at|date:"d M Y, h:i A" }}</span>
+                <div class="comment-text">{{ c.comment_text }}</div>
+              </div>
+              {% empty %}
+              <p class="no-comments-msg">No comments yet</p>
+              {% endfor %}
+            </div>
+
+            {% if email %}
+            <div class="comment-input-row">
+              <input type="text" id="comment-input-{{ a.id }}"
+                     placeholder="Write a comment..."
+                     onkeydown="if(event.key==='Enter') submitComment({{ a.id }})">
+              <button onclick="submitComment({{ a.id }})">Post</button>
+            </div>
+            {% endif %}
+          </div>
+
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="text-center mt-5">
+      <h5 style="color:gray;">No articles found.</h5>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<script>
+function toggleComments(id) {
+  document.getElementById('comments-' + id).classList.toggle('open');
+}
+
+function submitComment(articleId) {
+  let input = document.getElementById('comment-input-' + articleId);
+  let comment = input.value.trim();
+
+  if (!comment) {
+    alert("Please enter a comment");
+    return;
+  }
+
+  let url = "{% url 'add_article_comment' 0 %}".replace('0', articleId);
+
+  fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": getCSRFToken()
+    },
+    body: JSON.stringify({ text: comment })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      location.reload();
+    } else {
+      alert(data.error);
+    }
+  });
+}
+
+function getCSRFToken() {
+  return document.cookie.split(';')
+    .find(c => c.trim().startsWith('csrftoken='))
+    ?.split('=')[1];
+}
+</script>
+
+{% include 'footer.html' %}
+</body>
+</html>
